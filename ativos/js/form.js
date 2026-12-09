@@ -116,6 +116,11 @@
   }
   const ext = f => (f.type === 'image/jpeg' ? 'jpg' : (f.type.split('/')[1] || 'jpg'));
 
+  // O webhook do Make recusa envios acima de 5 MB (no total). Deixa uma folga para os outros campos.
+  const MAX_FOTO = 4.8 * 1024 * 1024;
+  const MSG_FOTO_GRANDE = 'Foto muito grande ou em formato não suportado. Envie uma captura de tela ou uma foto em JPG.';
+  class FotoGrandeError extends Error {}
+
   // ---------- Envio ----------
   document.querySelectorAll('form[data-webhook]').forEach(form => {
     const btn = form.querySelector('button[type=submit]');
@@ -161,6 +166,8 @@
         ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(k => { if (qs.get(k)) fd.append(k, qs.get(k)); });
 
         const nf = await compress(el('nota_fiscal').files[0]);
+        // Se a foto não pôde ser reduzida (ex.: HEIC no Chrome) e continua grande, nem tenta enviar
+        if (nf.size > MAX_FOTO) throw new FotoGrandeError();
         const insta = instaUser(el('instagram').value);
         fd.append('instagram', insta);
         fd.append('instagram_formatado', '@' + insta);
@@ -171,6 +178,7 @@
         const timer = setTimeout(() => ctrl.abort(), 45000);
         const res = await fetch(form.dataset.webhook, { method: 'POST', body: fd, signal: ctrl.signal });
         clearTimeout(timer);
+        if (res.status === 413) throw new FotoGrandeError(); // o Make recusou pelo tamanho
         if (!res.ok) throw new Error('HTTP ' + res.status);
 
         window.location.href = form.getAttribute('action') || 'obrigado';
@@ -179,7 +187,16 @@
         form.classList.remove('is-sending');
         if (btn) { btn.disabled = false; btn.firstChild.textContent = label; }
         status.classList.add('is-error');
-        status.textContent = 'Não conseguimos enviar seu cadastro agora. Verifique sua conexão e tente novamente.';
+        if (err instanceof FotoGrandeError) {
+          const foto = form.elements['nota_fiscal'];
+          setError(foto, MSG_FOTO_GRANDE);
+          status.textContent = 'Não foi possível enviar a foto da nota fiscal. Veja a orientação no campo da foto.';
+          foto.closest('.upload').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else if (err && err.name === 'AbortError') {
+          status.textContent = 'O envio demorou demais. Verifique sua conexão e tente novamente.';
+        } else {
+          status.textContent = 'Não conseguimos enviar seu cadastro agora. Verifique sua conexão e tente novamente.';
+        }
       }
     });
   });
