@@ -1,0 +1,252 @@
+/* Verão do Bem — base compartilhada
+   Cores medidas no KV aprovado (OVERDELIVERY/PROMOCAO VERAO/CRIATIVOS/KV). */
+@font-face {
+  font-family: "Dela Gothic One";
+  src: url("../fonts/dela-gothic-one-latin.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-var.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+
+:root {
+  --red: #9E1810;        /* bordô sólido (textos e detalhes) — meio do degradê da campanha */
+  --red-a: #78100a;      /* degradê da campanha: escuro */
+  --red-b: #c41f17;      /* degradê da campanha: claro */
+  --grad: linear-gradient(135deg, var(--red-b) 0%, var(--red-a) 100%);
+  --red-wave: #830602;   /* onda tom sobre tom */
+  --red-deep: #6A0501;   /* rodapé / sombras */
+  --yellow: #F4D07D;     /* "bem", tarja PROMOÇÃO, destaques */
+  --yellow-deep: #E9BE5C;
+  --cream: #F3F1EF;      /* fundo do KV branco */
+  --white: #FFFFFF;
+  --ink: #1C1C1C;        /* pílulas pretas do "Como participar" */
+  --ink-soft: #5B5552;
+  --line: #E4DEDA;
+
+  --font-display: "Dela Gothic One", "Arial Black", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --r-sm: 12px; --r-md: 20px; --r-lg: 32px; --r-pill: 999px;
+  --gutter: 20px;
+  --maxw: 1280px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+@media (min-width: 768px) { :root { --gutter: 40px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; font-family: var(--font-body); font-size: 16px; line-height: 1.5;
+  color: var(--ink); background: var(--red);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+img, svg { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* Onda tom sobre tom do KV */
+.bg-waves-red {
+  background-color: var(--red);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='220' viewBox='0 0 480 220'%3E%3Cpath fill='%23830602' d='M0 40 C80 0 160 0 240 40 S400 80 480 40 V95 C400 135 320 135 240 95 S80 55 0 95Z'/%3E%3Cpath fill='%23830602' d='M0 150 C80 110 160 110 240 150 S400 190 480 150 V205 C400 245 320 245 240 205 S80 165 0 205Z'/%3E%3C/svg%3E");
+  background-size: 480px 220px;
+}
+.bg-waves-cream {
+  background-color: var(--white);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='110' viewBox='0 0 240 110'%3E%3Cpath fill='%23F9F7F5' d='M0 20 C40 0 80 0 120 20 S200 40 240 20 V44 C200 64 160 64 120 44 S40 24 0 44Z'/%3E%3Cpath fill='%23F9F7F5' d='M0 75 C40 55 80 55 120 75 S200 95 240 75 V99 C200 119 160 119 120 99 S40 79 0 99Z'/%3E%3C/svg%3E");
+  background-size: 240px 110px; background-position: center top;
+}
+
+/* Tarja amarela "PROMOÇÃO" */
+.tag {
+  display: inline-block; font-family: var(--font-body); font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  background: var(--yellow); color: var(--red); border-radius: 10px;
+  padding: .55em .9em; font-size: clamp(12px, 1vw, 14px); line-height: 1;
+}
+.y { color: var(--yellow); }
+.display { font-family: var(--font-display); font-weight: 400; line-height: .92; letter-spacing: -.01em; text-transform: uppercase; }
+.display .bem { text-transform: none; color: var(--yellow); }
+
+/* Pílula "IPHONE 18" (branca, borda escura, levemente inclinada como no KV) */
+.pill-prize {
+  display: inline-block; background: var(--white); color: var(--ink);
+  font-family: var(--font-body); font-weight: 900; letter-spacing: .02em; font-size: clamp(14px, 1.5vw, 20px); line-height: 1;
+  padding: .7em 1.2em; border-radius: var(--r-pill); border: 2px solid var(--ink);
+  transform: rotate(-4deg); box-shadow: 0 8px 24px rgba(0,0,0,.25);
+}
+
+/* Selo de data / urgência */
+.seal {
+  display: inline-flex; align-items: center; gap: 14px;
+  background: var(--ink); color: var(--white); border-radius: var(--r-md);
+  padding: 12px 18px 12px 12px; max-width: 520px;
+}
+.seal__icon {
+  flex: none; width: 52px; height: 52px; border-radius: 14px; background: var(--yellow); color: var(--red);
+  display: grid; place-items: center;
+}
+.seal__main { font-weight: 800; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.15; }
+.seal__main b { color: var(--yellow); font-weight: 900; }
+.seal__sub { font-size: 13px; line-height: 1.35; opacity: .85; margin-top: 4px; }
+
+/* Botões */
+.btn {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 14px;
+  border: 0; cursor: pointer; text-decoration: none; border-radius: var(--r-pill);
+  font-family: var(--font-body); font-weight: 800; font-size: 17px; line-height: 1.15; letter-spacing: -.005em;
+  padding: 10px 10px 10px 24px; min-height: 60px;
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease), background-color .2s;
+}
+.btn__arrow {
+  flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+  transition: transform .25s var(--ease);
+}
+.btn:hover .btn__arrow { transform: translateX(3px); }
+.btn:active { transform: translateY(1px); }
+.btn--red { background: var(--red); color: var(--white); box-shadow: 0 10px 24px -10px rgba(141,7,2,.7); }
+.btn--red .btn__arrow { background: var(--yellow); color: var(--red); }
+.btn--yellow { background: var(--yellow); color: var(--red); box-shadow: 0 10px 24px -10px rgba(0,0,0,.5); }
+.btn--yellow .btn__arrow { background: var(--red); color: var(--yellow); }
+.btn:focus-visible, .field input:focus-visible, .upload input:focus-visible + .upload__box, .check input:focus-visible + .check__box {
+  outline: 3px solid var(--yellow-deep); outline-offset: 2px;
+}
+
+/* ---------- Formulário (apenas visual nesta etapa) ---------- */
+.form-card { border-radius: var(--r-lg); padding: 28px 22px 24px; }
+@media (min-width: 768px) { .form-card { padding: 36px 34px 32px; } }
+.form-card__title { font-weight: 900; font-size: clamp(26px, 2.3vw, 32px); line-height: 1.05; letter-spacing: -.02em; }
+.form-card__lead { font-size: 14.5px; line-height: 1.45; margin-top: 10px; }
+.form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; margin-top: 22px; }
+.form > .full { grid-column: 1 / -1; }
+@media (max-width: 420px) { .form > .half { grid-column: 1 / -1; } }
+.field, .upload { min-width: 0; }
+.field label, .upload__label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; line-height: 1.25; }
+.field input {
+  width: 100%; height: 50px; border-radius: 14px; padding: 0 14px; font-size: 16px;
+  border: 1.5px solid var(--line); background: var(--white); color: var(--ink);
+  transition: border-color .15s, box-shadow .15s;
+}
+.field input::placeholder { color: #A79F9B; }
+.field input:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 4px rgba(141,7,2,.12); }
+.upload { position: relative; }
+.upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+.upload__wrap { position: relative; }
+.upload__box {
+  display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 12px;
+  border: 1.5px dashed #CDBFB9; border-radius: 14px; background: #FBF8F6;
+  font-size: 14px; font-weight: 600; color: var(--red); transition: border-color .15s, background .15s;
+}
+.upload__wrap:hover .upload__box { border-color: var(--red); background: #FFF4F2; }
+.upload__ico { flex: none; width: 36px; height: 36px; border-radius: 10px; background: var(--red); color: var(--yellow); display: grid; place-items: center; overflow: hidden; }
+.upload__ico img { width: 100%; height: 100%; object-fit: cover; }
+.upload__text { min-width: 0; line-height: 1.25; overflow-wrap: anywhere; }
+.upload.is-filled .upload__box { border-style: solid; border-color: #2E8B57; background: #F2FAF5; color: #1F6B41; }
+.check { display: flex; gap: 12px; align-items: flex-start; font-size: 13.5px; line-height: 1.4; cursor: pointer; position: relative; }
+.check input { position: absolute; opacity: 0; width: 24px; height: 24px; }
+.check__box {
+  flex: none; width: 24px; height: 24px; border-radius: 7px; border: 1.5px solid #BFB3AE; background: var(--white);
+  display: grid; place-items: center; color: transparent; transition: background .15s, border-color .15s;
+}
+.check input:checked + .check__box { background: var(--red); border-color: var(--red); color: var(--yellow); }
+.form .btn { width: 100%; margin-top: 6px; }
+.form__note { font-size: 12px; text-align: center; opacity: .7; }
+
+/* Variante do formulário sobre fundo vermelho */
+.form-card--red { background: var(--red); color: var(--white); }
+.form-card--red .form-card__title { color: var(--yellow); }
+.form-card--red .field input { border-color: transparent; }
+.form-card--red .upload__box { background: rgba(255,255,255,.08); border-color: rgba(244,208,125,.55); color: var(--white); }
+.form-card--red .upload__wrap:hover .upload__box { background: rgba(255,255,255,.14); border-color: var(--yellow); }
+.form-card--red .upload__ico { background: var(--yellow); color: var(--red); }
+.form-card--red .check__box { border-color: rgba(255,255,255,.6); background: transparent; }
+.form-card--red .check input:checked + .check__box { background: var(--yellow); border-color: var(--yellow); color: var(--red); }
+.form-card--red .field input:focus { border-color: var(--yellow); box-shadow: 0 0 0 4px rgba(244,208,125,.3); }
+
+/* Variante branca */
+.form-card--white { background: var(--white); color: var(--ink); box-shadow: 0 30px 60px -20px rgba(40,0,0,.45); }
+.form-card--white .form-card__title { color: var(--red); }
+.form-card--white .form-card__lead { color: var(--ink-soft); }
+
+/* Entrada animada */
+.reveal { animation: reveal .8s var(--ease) backwards; animation-delay: calc(var(--d, 0) * 90ms + 80ms); }
+@keyframes reveal { from { opacity: 0; transform: translateY(18px); } }
+@media (prefers-reduced-motion: reduce) { .reveal { animation: none; opacity: 1; transform: none; } }
+
+/* Faixa de rascunho para aprovação */
+.draft-flag {
+  position: fixed; left: 12px; bottom: 12px; z-index: 99; font: 600 11px/1 var(--font-body); letter-spacing: .06em; text-transform: uppercase;
+  background: rgba(0,0,0,.72); color: #fff; padding: 8px 10px; border-radius: 8px; pointer-events: none;
+}
+
+/* Capturas de tela (?shot): sem animações */
+html.no-anim .reveal { animation: none; opacity: 1; transform: none; }
+html.no-anim .sticker__ring, html.no-anim .ticker__track { animation: none; }
+
+/* ---------- Revelação no scroll (motion.js) ---------- */
+html.js-reveal [data-reveal] {
+  opacity: 0; transform: translateY(28px); filter: blur(8px);
+  transition: opacity .9s var(--ease), transform 1s var(--ease), filter .9s var(--ease);
+  transition-delay: calc(var(--d, 0) * 90ms);
+}
+html.js-reveal [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
+[data-parallax] { will-change: transform; }
+
+/* ---------- Superfície premium (bordô mais escuro que o fundo) ---------- */
+.surface {
+  background: linear-gradient(160deg, #75060A 0%, #5E0403 100%);
+  border: 1px solid rgba(244, 208, 125, .16);
+  box-shadow: 0 40px 80px -32px rgba(20, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .07);
+}
+.form-card--dark { color: var(--white); border-radius: 28px; }
+.form-card--dark .form-card__title { color: var(--white); }
+.form-card--dark .form-card__title em { font-style: normal; color: var(--yellow); }
+.form-card--dark .form-card__lead { color: rgba(255,255,255,.72); }
+.form-card--dark .field label, .form-card--dark .upload__label { color: rgba(255,255,255,.82); font-weight: 600; }
+.form-card--dark .field input {
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); color: var(--white);
+}
+.form-card--dark .field input::placeholder { color: rgba(255,255,255,.42); }
+.form-card--dark .field input:hover { border-color: rgba(255,255,255,.3); }
+.form-card--dark .field input:focus { border-color: var(--yellow); box-shadow: 0 0 0 4px rgba(244,208,125,.18); background: rgba(255,255,255,.09); }
+.form-card--dark .upload__box { background: rgba(255,255,255,.04); border: 1px dashed rgba(244,208,125,.45); color: var(--white); }
+.form-card--dark .upload__wrap:hover .upload__box { background: rgba(244,208,125,.08); border-color: var(--yellow); }
+.form-card--dark .upload__ico { background: var(--yellow); color: var(--red); }
+.form-card--dark .upload.is-filled .upload__box { border-style: solid; border-color: #7FD3A0; background: rgba(127,211,160,.1); color: #fff; }
+.form-card--dark .check { color: rgba(255,255,255,.8); }
+.form-card--dark .check__box { background: transparent; border-color: rgba(255,255,255,.45); }
+.form-card--dark .check input:checked + .check__box { background: var(--yellow); border-color: var(--yellow); color: var(--red); }
+.form-card--dark .btn--yellow { box-shadow: 0 14px 30px -12px rgba(244,208,125,.55); }
+.form-card--dark .btn--yellow:hover { background: #F8DC99; }
+
+/* ---------- CTA flutuante ---------- */
+.float-cta {
+  position: fixed; z-index: 60; left: 50%; bottom: 16px; transform: translate(-50%, 140%);
+  width: min(92vw, 420px); opacity: 0; pointer-events: none;
+  transition: transform .5s var(--ease), opacity .35s;
+}
+.float-cta.is-on { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+.float-cta .btn { width: 100%; box-shadow: 0 18px 40px -12px rgba(0,0,0,.55); }
+@media (min-width: 1024px) {
+  .float-cta { left: auto; right: 24px; transform: translateY(140%); width: 360px; }
+  .float-cta.is-on { transform: none; }
+}
+
+/* ---------- Validação e envio ---------- */
+.field__error { display: block; margin-top: 6px; font-size: 12.5px; font-weight: 600; color: #FFB4A8; }
+.form-card--white .field__error { color: #B3261E; }
+.check .field__error { flex-basis: 100%; margin: 4px 0 0 36px; }
+.check.has-error { flex-wrap: wrap; }
+.has-error input:not([type=checkbox]):not([type=file]) { border-color: #FF8A7A !important; box-shadow: 0 0 0 3px rgba(255, 138, 122, .18); }
+.has-error .upload__box { border-color: #FF8A7A !important; }
+.has-error .check__box { border-color: #FF8A7A !important; }
+.form__status:empty { display: none; }
+.form__status { font-size: 14px; font-weight: 600; text-align: center; padding: 12px 14px; border-radius: 12px; background: rgba(255,138,122,.14); color: #FFD3CB; }
+.form button[disabled] { cursor: progress; opacity: .85; }
+.form.is-sending .btn__arrow { animation: pulse-arrow 1s ease-in-out infinite; }
+@keyframes pulse-arrow { 50% { transform: scale(.85); opacity: .6; } }

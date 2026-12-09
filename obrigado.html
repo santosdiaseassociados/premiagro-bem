@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadastro recebido · Verão do Bem</title>
+<meta name="theme-color" content="#9E1810">
+<script>if(/[?&]shot/.test(location.search))document.documentElement.classList.add("no-anim")</script>
+<link rel="preload" href="ativos/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ativos/css/base.css?v=202612071647">
+<link rel="stylesheet" href="ativos/css/lp.css?v=202612071647">
+<style>
+.thanks { position: relative; isolation: isolate; overflow: clip; min-height: min(100svh, 980px); padding: 128px 0 96px; display: flex; align-items: center; }
+.thanks__inner { max-width: 760px; margin-inline: auto; text-align: center; }
+.proposal { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink); background: #FFF6DF; border: 1px dashed #C9A24A; border-radius: 10px; padding: 8px 12px; }
+.ok { width: 96px; height: 96px; margin: 28px auto 0; border-radius: 50%; background: var(--yellow); color: var(--red); display: grid; place-items: center;
+  box-shadow: 0 0 0 12px rgba(244,208,125,.12), 0 0 0 26px rgba(244,208,125,.06), 0 24px 40px -18px rgba(0,0,0,.6); }
+.ok path { stroke-dasharray: 30; stroke-dashoffset: 30; animation: draw .7s .5s var(--ease) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+html.no-anim .ok path { animation: none; stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) { .ok path { animation: none; stroke-dashoffset: 0; } }
+.thanks h1 { font-size: clamp(36px, 5.4vw, 64px); font-weight: 900; letter-spacing: -.04em; line-height: 1.02; margin-top: 28px; }
+.thanks h1 .y { color: var(--yellow); }
+.thanks .lead { margin-inline: auto; color: rgba(255,255,255,.82); }
+.tcards { display: grid; gap: 14px; margin-top: 40px; text-align: left; }
+@media (min-width: 768px) { .tcards { grid-template-columns: 1fr 1fr; } }
+.tcard { border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.tcard__ico { width: 52px; height: 52px; border-radius: 16px; background: var(--yellow); color: var(--red); display: grid; place-items: center; }
+.tcard h2 { font-size: 20px; font-weight: 900; letter-spacing: -.02em; color: var(--yellow); margin-top: 6px; }
+.tcard p { font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.82); }
+.tcard p b { color: var(--white); }
+.tcard .btn { margin-top: auto; width: 100%; font-size: 15.5px; }
+.ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; border-radius: 999px; padding: 0 22px;
+  border: 1px solid rgba(244,208,125,.45); color: var(--white); text-decoration: none; font-weight: 800; transition: background .2s, border-color .2s; }
+.ghost:hover { background: rgba(244,208,125,.1); border-color: var(--yellow); }
+.back { margin-top: 32px; display: inline-block; color: rgba(255,255,255,.7); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Navegação">
+  <div class="wrap">
+    <div class="nav__box">
+      <a class="nav__logo" href="sorteio" aria-label="Premiagro Bem, voltar à página da campanha"><img src="ativos/logos/premiagro-bem_bordo-kv.svg" alt="Premiagro Bem" width="180" height="88"></a>
+      <div class="nav__partners" aria-label="Supermercados ABC">
+        <img src="ativos/logos/abc-varejo.svg" alt="ABC" width="93" height="32">
+        <span class="sep" aria-hidden="true"></span>
+        <img src="ativos/logos/abc-atacado.svg" alt="ABC Atacado e Varejo" width="60" height="32">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="thanks">
+  <div class="hero__bg grain" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="thanks__inner">
+      <div class="ok" data-reveal style="--d:1" aria-hidden="true"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h1 data-reveal style="--d:2">Pronto! Você já está <span class="y">concorrendo</span> ao iPhone&nbsp;18&nbsp;PRO!</h1>
+      <p class="lead" data-reveal style="--d:3">Recebemos seu cadastro, a foto da nota fiscal e o seu user do Instagram. Agora é só torcer, e continuar cuidando bem do seu pet!</p>
+
+      <div class="tcards">
+        <div class="tcard surface" data-reveal style="--d:4">
+          <span class="tcard__ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v11"/><path d="M5 6h8l4 4v11H5z"/><path d="M8 14h6M8 17h4"/></svg></span>
+          <h2>Quanto mais notas, mais chances</h2>
+          <p>Comprou de novo na Rede ABC? Cadastre cada nova nota fiscal com rações Premiagro Bem e garanta <b>mais números da sorte</b>.</p>
+          <a class="btn btn--yellow" href="sorteio#cadastro">Cadastrar outra nota<span class="btn__arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        </div>
+        <div class="tcard surface" data-reveal style="--d:5">
+          <span class="tcard__ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></span>
+          <h2>Sorteio dia 15/02/2027</h2>
+          <p>Siga o <b>@premiagrobem</b> no Instagram para acompanhar a divulgação do vencedor e ver muito mais cuidado para o seu pet.</p>
+          <a class="ghost" href="https://www.instagram.com/premiagrobem/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor"/></svg>Seguir @premiagrobem</a>
+        </div>
+      </div>
+
+      <a class="back" href="sorteio" data-reveal style="--d:6">Voltar para a página da campanha</a>
+    </div>
+  </div>
+</main>
+
+<script src="ativos/js/motion.js?v=202612071647" defer></script>
+</body>
+</html>
