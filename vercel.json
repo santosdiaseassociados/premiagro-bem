@@ -22,7 +22,7 @@
   ],
   "redirects": [
     {
-      "source": "/",
+      "source": "/verao-cameao",
       "destination": "/verao-campeao",
       "permanent": false
     }
