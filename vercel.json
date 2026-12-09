@@ -23,7 +23,7 @@
   "redirects": [
     {
       "source": "/",
-      "destination": "/sorteio",
+      "destination": "/verao-campeao",
       "permanent": false
     }
   ]
